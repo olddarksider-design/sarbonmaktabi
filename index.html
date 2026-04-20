@@ -1,0 +1,3688 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarbon Maktabi — Kelajak Zakovati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --white: #ffffff;
+  --bg-main: #f2f6ff;
+  --bg-soft: #eaf0ff;
+  --bg-card: rgba(255,255,255,0.72);
+  --bg-glass: rgba(255,255,255,0.55);
+  --bg-glass-strong: rgba(255,255,255,0.82);
+  --bg-blur: rgba(232,240,255,0.6);
+  --accent-blue: #3b82f6;
+  --accent-blue-light: #60a5fa;
+  --accent-blue-pale: #dbeafe;
+  --accent-purple: #8b5cf6;
+  --accent-purple-pale: #ede9fe;
+  --accent-teal: #14b8a6;
+  --accent-teal-pale: #ccfbf1;
+  --accent-rose: #f43f5e;
+  --text-dark: #1a1f36;
+  --text-mid: #374151;
+  --text-soft: #6b7280;
+  --text-pale: #9ca3af;
+  --border: rgba(59,130,246,0.12);
+  --border-soft: rgba(0,0,0,0.06);
+  --shadow-sm: 0 2px 12px rgba(59,130,246,0.08);
+  --shadow-md: 0 8px 32px rgba(59,130,246,0.12);
+  --shadow-lg: 0 20px 60px rgba(59,130,246,0.18);
+  --shadow-glass: 0 8px 40px rgba(59,130,246,0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-xl: 48px;
+  --blur-sm: blur(12px);
+  --blur-md: blur(24px);
+  --blur-lg: blur(40px);
+  --blur-xl: blur(60px);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  --nav-height: 72px;
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-main);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-soft); }
+::-webkit-scrollbar-thumb { background: var(--accent-blue-light); border-radius: 99px; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+ul { list-style: none; }
+
+/* ===== UTILITY CLASSES ===== */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: var(--shadow-glass);
+}
+.glass-strong {
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 12px 48px rgba(59,130,246,0.12), inset 0 1px 0 rgba(255,255,255,1);
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.tag-blue { background: var(--accent-blue-pale); color: var(--accent-blue); }
+.tag-purple { background: var(--accent-purple-pale); color: var(--accent-purple); }
+.tag-teal { background: var(--accent-teal-pale); color: var(--accent-teal); }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  max-width: 560px;
+  line-height: 1.7;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: white;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 24px rgba(59,130,246,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 32px rgba(59,130,246,0.45); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 99px;
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: var(--accent-blue);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: var(--transition);
+}
+.btn-secondary:hover {
+  background: var(--accent-blue-pale);
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fade-left.visible { opacity: 1; transform: translateX(0); }
+.fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1), transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.fade-right.visible { opacity: 1; transform: translateX(0); }
+.scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.scale-in.visible { opacity: 1; transform: scale(1); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+.delay-6 { transition-delay: 0.6s; }
+
+/* ===== AMBIENT BACKGROUND ===== */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: float-orb 12s ease-in-out infinite;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #bfdbfe, transparent 70%);
+  top: -200px; left: -150px;
+  animation-duration: 14s;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #ddd6fe, transparent 70%);
+  top: 20%; right: -100px;
+  animation-duration: 11s;
+  animation-delay: -3s;
+}
+.orb-3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #a7f3d0, transparent 70%);
+  bottom: 10%; left: 20%;
+  animation-duration: 16s;
+  animation-delay: -7s;
+}
+.orb-4 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, #fce7f3, transparent 70%);
+  bottom: -100px; right: 30%;
+  animation-duration: 13s;
+  animation-delay: -5s;
+}
+@keyframes float-orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -40px) scale(1.05); }
+  50% { transform: translate(-20px, 30px) scale(0.95); }
+  75% { transform: translate(40px, 20px) scale(1.02); }
+}
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  transition: var(--transition);
+}
+.nav-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition);
+}
+#navbar.scrolled .nav-inner {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border-bottom: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 4px 40px rgba(59,130,246,0.1);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+.nav-logo-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: white;
+  box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.nav-logo-icon::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: rotate(45deg) translateX(-100%);
+  transition: 0.6s;
+}
+.nav-logo:hover .nav-logo-icon::before { transform: rotate(45deg) translateX(100%); }
+.nav-logo:hover .nav-logo-icon { transform: rotate(-8deg) scale(1.08); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  transition: var(--transition-fast);
+  position: relative;
+}
+.nav-link:hover { color: var(--accent-blue); background: var(--accent-blue-pale); }
+.nav-link.active { color: var(--accent-blue); background: var(--accent-blue-pale); }
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-phone {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  transition: var(--transition-fast);
+}
+.nav-phone:hover { color: var(--accent-blue); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 10px;
+  transition: var(--transition-fast);
+}
+.hamburger:hover { background: var(--accent-blue-pale); }
+.hamburger span {
+  width: 22px; height: 2px;
+  background: var(--text-dark);
+  border-radius: 99px;
+  transition: var(--transition);
+  display: block;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.mobile-menu {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0; right: 0;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: var(--blur-xl);
+  -webkit-backdrop-filter: var(--blur-xl);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 24px;
+  transform: translateY(-110%);
+  transition: var(--transition);
+  z-index: 999;
+  box-shadow: 0 20px 60px rgba(59,130,246,0.12);
+}
+.mobile-menu.open { transform: translateY(0); }
+.mobile-menu .nav-link { display: block; padding: 14px 16px; font-size: 1.05rem; }
+
+/* ===== HERO SECTION ===== */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f0f7ff 0%, #f5f0ff 50%, #f0fffe 100%);
+  z-index: 0;
+}
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particle-float linear infinite;
+  pointer-events: none;
+}
+@keyframes particle-float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 80px 0;
+}
+.hero-text { max-width: 580px; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: var(--accent-blue);
+  animation: badge-appear 0.8s cubic-bezier(0.23,1,0.32,1) forwards;
+  opacity: 0;
+}
+@keyframes badge-appear {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.badge-dot {
+  width: 7px; height: 7px;
+  background: var(--accent-blue);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.hero-title .line {
+  display: block;
+  animation: line-reveal 0.8s cubic-bezier(0.23,1,0.32,1) both;
+  transform-origin: bottom;
+}
+.hero-title .line:nth-child(1) { animation-delay: 0.2s; }
+.hero-title .line:nth-child(2) { animation-delay: 0.35s; }
+.hero-title .line:nth-child(3) { animation-delay: 0.5s; }
+@keyframes line-reveal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline;
+}
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  line-height: 1.75;
+  margin-bottom: 36px;
+  animation: fade-up-in 0.8s 0.6s cubic-bezier(0.23,1,0.32,1) both;
+}
+@keyframes fade-up-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fade-up-in 0.8s 0.75s cubic-bezier(0.23,1,0.32,1) both;
+}
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 48px;
+  animation: fade-up-in 0.8s 0.9s cubic-bezier(0.23,1,0.32,1) both;
+}
+.hero-stat {}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  display: block;
+}
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.hero-visual {
+  position: relative;
+  animation: fade-up-in 0.9s 0.3s cubic-bezier(0.23,1,0.32,1) both;
+}
+.hero-image-wrap {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: var(--shadow-lg);
+}
+.hero-image-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.hero-image-wrap:hover img { transform: scale(1.03); }
+.hero-float-card {
+  position: absolute;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: float-card 4s ease-in-out infinite;
+}
+.hero-float-card.card-1 {
+  top: -20px; left: -30px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 8px 32px rgba(59,130,246,0.15);
+  animation-delay: 0s;
+}
+.hero-float-card.card-2 {
+  bottom: -20px; right: -30px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 8px 32px rgba(139,92,246,0.15);
+  animation-delay: -2s;
+}
+.hero-float-card.card-3 {
+  bottom: 80px; left: -40px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 8px 32px rgba(20,184,166,0.15);
+  animation-delay: -1s;
+}
+@keyframes float-card {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.card-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.card-icon-blue { background: var(--accent-blue-pale); }
+.card-icon-purple { background: var(--accent-purple-pale); }
+.card-icon-teal { background: var(--accent-teal-pale); }
+.card-text {}
+.card-num {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  display: block;
+  line-height: 1;
+}
+.card-label { font-size: 0.72rem; color: var(--text-soft); font-weight: 500; }
+
+/* ===== SCROLL INDICATOR ===== */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-pale);
+  font-size: 0.78rem;
+  font-weight: 500;
+  animation: fade-up-in 1s 1.2s both;
+  z-index: 2;
+}
+.scroll-mouse {
+  width: 24px; height: 36px;
+  border: 2px solid rgba(59,130,246,0.3);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.scroll-dot {
+  width: 4px; height: 8px;
+  background: var(--accent-blue);
+  border-radius: 99px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-dot 2s ease-in-out infinite;
+}
+@keyframes scroll-dot {
+  0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(16px); opacity: 0; }
+}
+
+/* ===== STATS SECTION ===== */
+#stats {
+  padding: 60px 0;
+  position: relative;
+  z-index: 1;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.stat-card {
+  padding: 28px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-glass);
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 99px;
+  opacity: 0;
+  transition: var(--transition);
+}
+.stat-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); }
+.stat-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-purple), var(--accent-rose)); }
+.stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue)); }
+.stat-card:nth-child(4)::before { background: linear-gradient(90deg, var(--accent-rose), var(--accent-purple)); }
+.stat-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(59,130,246,0.18); }
+.stat-card:hover::before { opacity: 1; }
+.stat-emoji { font-size: 2rem; margin-bottom: 10px; display: block; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1;
+  display: block;
+}
+.stat-suffix {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--accent-blue);
+}
+.stat-label {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* ===== ABOUT SECTION ===== */
+#about {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-images {
+  position: relative;
+  height: 520px;
+}
+.about-img-main {
+  position: absolute;
+  top: 0; left: 0;
+  width: 72%; height: 72%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.about-img-main img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.about-img-main:hover img { transform: scale(1.05); }
+.about-img-secondary {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 55%; height: 55%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 4px solid white;
+}
+.about-img-secondary img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.about-img-secondary:hover img { transform: scale(1.05); }
+.about-badge-float {
+  position: absolute;
+  top: 50%; left: 60%;
+  transform: translate(-50%, -50%);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,1);
+  box-shadow: 0 10px 40px rgba(59,130,246,0.18);
+  text-align: center;
+  animation: float-card 5s ease-in-out infinite;
+  z-index: 10;
+}
+.about-badge-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  display: block;
+}
+.about-badge-text { font-size: 0.75rem; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.about-content {}
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid var(--border-soft);
+  transition: var(--transition);
+}
+.about-feature:hover {
+  background: var(--bg-glass-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.feature-dot {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--accent-blue-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.feature-text { font-size: 0.85rem; color: var(--text-mid); font-weight: 500; line-height: 1.4; }
+
+/* ===== PROGRAMS SECTION ===== */
+#programs {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+}
+.programs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.program-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.program-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+.program-card-img {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+.program-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.program-card:hover .program-card-img img { transform: scale(1.08); }
+.program-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(255,255,255,0.3) 100%);
+  backdrop-filter: blur(0px);
+  transition: var(--transition);
+}
+.program-card:hover .program-card-img-overlay { backdrop-filter: blur(2px); }
+.program-card-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.program-card-body { padding: 24px; }
+.program-card-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+.program-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.program-card-desc { font-size: 0.87rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 16px; }
+.program-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+}
+.program-meta { display: flex; gap: 14px; }
+.meta-item { font-size: 0.78rem; color: var(--text-soft); display: flex; align-items: center; gap: 4px; }
+.program-arrow {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--accent-blue-pale);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+  font-size: 1rem;
+}
+.program-card:hover .program-arrow {
+  background: var(--accent-blue);
+  color: white;
+  transform: rotate(45deg);
+}
+
+/* ===== TEACHERS SECTION ===== */
+#teachers {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.teachers-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(240,247,255,0.8), transparent);
+  pointer-events: none;
+}
+.teachers-header { text-align: center; margin-bottom: 56px; }
+.teachers-header .section-subtitle { margin: 0 auto; }
+.teachers-track-wrap {
+  overflow: hidden;
+  position: relative;
+  margin: 0 -24px;
+}
+.teachers-track-wrap::before,
+.teachers-track-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+.teachers-track-wrap::before { left: 0; background: linear-gradient(to right, var(--bg-main), transparent); }
+.teachers-track-wrap::after { right: 0; background: linear-gradient(to left, var(--bg-main), transparent); }
+.teachers-track {
+  display: flex;
+  gap: 24px;
+  animation: scroll-track 30s linear infinite;
+  width: max-content;
+  padding: 8px 24px;
+}
+.teachers-track:hover { animation-play-state: paused; }
+@keyframes scroll-track {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.teacher-card {
+  flex-shrink: 0;
+  width: 260px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.teacher-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-lg); }
+.teacher-card-img {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+.teacher-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.teacher-card:hover .teacher-card-img img { transform: scale(1.06); }
+.teacher-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(255,255,255,0.2));
+}
+.teacher-card-body { padding: 18px 18px 20px; }
+.teacher-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 3px;
+}
+.teacher-subject {
+  font-size: 0.8rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.teacher-exp { font-size: 0.78rem; color: var(--text-soft); }
+.teacher-social {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.social-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: var(--accent-blue-pale);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+.social-btn:hover { background: var(--accent-blue); color: white; }
+
+/* ===== NEWS SECTION ===== */
+#news {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+}
+.news-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 24px;
+}
+.news-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.news-card.featured { grid-row: span 2; }
+.news-card-img {
+  overflow: hidden;
+  position: relative;
+}
+.news-card:not(.featured) .news-card-img { height: 160px; }
+.news-card.featured .news-card-img { height: 280px; }
+.news-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.news-card:hover .news-card-img img { transform: scale(1.06); }
+.news-card-cat {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--accent-blue);
+}
+.news-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.news-card-date { font-size: 0.75rem; color: var(--text-pale); font-weight: 500; margin-bottom: 8px; }
+.news-card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.4;
+  margin-bottom: 8px;
+  flex: 1;
+}
+.news-card.featured .news-card-title { font-size: 1.4rem; }
+.news-card-excerpt { font-size: 0.83rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 14px; }
+.news-card-link {
+  font-size: 0.82rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition-fast);
+  margin-top: auto;
+}
+.news-card-link:hover { gap: 8px; }
+
+/* ===== GALLERY SECTION ===== */
+#gallery {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+}
+.gallery-header { text-align: center; margin-bottom: 48px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 200px);
+  gap: 14px;
+}
+.gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(4) { grid-column: span 2; }
+.gallery-item:nth-child(7) { grid-column: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(59,130,246,0.6), rgba(139,92,246,0.5));
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+.gallery-overlay-icon {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  border: 2px solid rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+  transform: scale(0.7);
+  transition: var(--transition);
+}
+.gallery-item:hover .gallery-overlay-icon { transform: scale(1); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10,15,30,0.92);
+  backdrop-filter: var(--blur-xl);
+  -webkit-backdrop-filter: var(--blur-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox-inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.5);
+  transform: scale(0.9);
+  transition: var(--transition);
+}
+.lightbox.open .lightbox-inner { transform: scale(1); }
+.lightbox-inner img { max-width: 90vw; max-height: 85vh; object-fit: contain; display: block; }
+.lightbox-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+/* ===== EVENTS SECTION ===== */
+#events {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+}
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+.events-list { display: flex; flex-direction: column; gap: 16px; }
+.event-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+}
+.event-item:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+.event-date-box {
+  min-width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.event-date-box.blue { background: var(--accent-blue-pale); }
+.event-date-box.purple { background: var(--accent-purple-pale); }
+.event-date-box.teal { background: var(--accent-teal-pale); }
+.event-day {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-dark);
+}
+.event-month { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); }
+.event-info {}
+.event-name { font-weight: 600; color: var(--text-dark); margin-bottom: 3px; font-size: 0.95rem; }
+.event-place { font-size: 0.8rem; color: var(--text-soft); }
+.event-time { font-size: 0.78rem; color: var(--accent-blue); font-weight: 600; margin-left: auto; flex-shrink: 0; }
+.events-visual {
+  position: sticky;
+  top: 100px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4/5;
+}
+.events-visual img { width: 100%; height: 100%; object-fit: cover; }
+.events-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(59,130,246,0.7), transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: 32px;
+}
+.events-visual-text {
+  color: white;
+}
+.events-visual-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.events-visual-sub { font-size: 0.88rem; opacity: 0.85; }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.testimonials-header { text-align: center; margin-bottom: 56px; }
+.testimonials-slider {
+  position: relative;
+  overflow: hidden;
+}
+.testimonials-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+}
+.testimonial-card {
+  flex-shrink: 0;
+  width: calc(33.333% - 16px);
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.testimonial-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+.star { color: #fbbf24; font-size: 1rem; }
+.testimonial-text {
+  font-size: 0.93rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 20px;
+  font-style: italic;
+  position: relative;
+}
+.testimonial-text::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--accent-blue-pale);
+  position: absolute;
+  top: -20px; left: -8px;
+  line-height: 1;
+  z-index: 0;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--accent-blue-pale);
+}
+.author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.author-name { font-weight: 600; font-size: 0.9rem; color: var(--text-dark); }
+.author-role { font-size: 0.78rem; color: var(--text-soft); }
+.testimonials-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 32px;
+}
+.t-dot {
+  width: 8px; height: 8px;
+  border-radius: 99px;
+  background: var(--accent-blue-pale);
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+}
+.t-dot.active { width: 24px; background: var(--accent-blue); }
+
+/* ===== CONTACT SECTION ===== */
+#contact {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+.contact-info {}
+.contact-info-cards { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+.contact-info-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  backdrop-filter: var(--blur-sm);
+  -webkit-backdrop-filter: var(--blur-sm);
+  border: 1px solid var(--border-soft);
+  transition: var(--transition);
+}
+.contact-info-card:hover { background: var(--bg-glass-strong); transform: translateX(4px); box-shadow: var(--shadow-sm); }
+.contact-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--accent-blue-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-info-text { font-size: 0.88rem; color: var(--text-dark); font-weight: 500; }
+.contact-info-sub { font-size: 0.78rem; color: var(--text-soft); margin-top: 2px; }
+.contact-form-wrap {
+  padding: 36px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: var(--shadow-lg);
+}
+.contact-form-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.contact-form-sub { font-size: 0.88rem; color: var(--text-soft); margin-bottom: 28px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: span 2; }
+.form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-mid); }
+.form-input, .form-textarea, .form-select {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: rgba(255,255,255,0.7);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  transition: var(--transition-fast);
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--accent-blue);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 24px rgba(59,130,246,0.35);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+.form-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+.form-submit:hover::after { opacity: 1; }
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,130,246,0.45); }
+
+/* ===== MAP SECTION ===== */
+#map-section {
+  padding: 0 0 60px;
+  position: relative;
+  z-index: 1;
+}
+.map-wrap {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  height: 380px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+.map-wrap iframe { width: 100%; height: 100%; border: none; }
+.map-overlay-card {
+  position: absolute;
+  bottom: 24px; left: 24px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,1);
+  box-shadow: 0 8px 32px rgba(59,130,246,0.15);
+}
+.map-card-title { font-weight: 700; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 4px; }
+.map-card-addr { font-size: 0.8rem; color: var(--text-soft); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: linear-gradient(135deg, #1a1f36, #0f1223);
+  color: rgba(255,255,255,0.8);
+  padding: 72px 0 32px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.footer-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,0.12), transparent 70%);
+  top: -200px; right: -100px;
+  pointer-events: none;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+.footer-brand {}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 16px;
+}
+.footer-logo-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.footer-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 24px; max-width: 300px; }
+.footer-socials { display: flex; gap: 10px; }
+.footer-social {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+.footer-social:hover { background: var(--accent-blue); border-color: var(--accent-blue); color: white; transform: translateY(-2px); }
+.footer-col {}
+.footer-col-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-link { font-size: 0.88rem; color: rgba(255,255,255,0.6); transition: var(--transition-fast); }
+.footer-link:hover { color: var(--accent-blue-light); transform: translateX(4px); display: inline-block; }
+.footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { font-size: 0.82rem; color: rgba(255,255,255,0.35); transition: var(--transition-fast); }
+.footer-legal a:hover { color: rgba(255,255,255,0.7); }
+
+/* ===== TOAST NOTIFICATIONS ===== */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), opacity 0.4s;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 320px;
+}
+.toast.show { transform: translateX(0); }
+.toast.hide { transform: translateX(120%); opacity: 0; }
+.toast-icon { font-size: 1.1rem; }
+.toast.success .toast-icon { color: #10b981; }
+.toast.error .toast-icon { color: var(--accent-rose); }
+.toast.info .toast-icon { color: var(--accent-blue); }
+
+/* ===== ADMIN PANEL ===== */
+#admin-trigger {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  width: 14px; height: 14px;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 9998;
+  transition: var(--transition);
+  border: none;
+  padding: 0;
+}
+#admin-trigger:hover {
+  background: rgba(59,130,246,0.2);
+  width: 20px; height: 20px;
+}
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,30,0.5);
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+.admin-overlay.open { opacity: 1; visibility: visible; }
+#admin-panel {
+  position: fixed;
+  top: 0; right: 0;
+  width: min(480px, 95vw);
+  height: 100vh;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: var(--blur-xl);
+  -webkit-backdrop-filter: var(--blur-xl);
+  border-left: 1px solid rgba(59,130,246,0.12);
+  box-shadow: -20px 0 60px rgba(59,130,246,0.12);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.23,1,0.32,1);
+  overflow: hidden;
+}
+#admin-panel.open { transform: translateX(0); }
+.admin-header {
+  padding: 24px 24px 0;
+  border-bottom: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+.admin-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.admin-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+.admin-title-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: white;
+}
+.admin-close {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition-fast);
+  color: var(--text-soft);
+}
+.admin-close:hover { background: rgba(244,63,94,0.1); color: var(--accent-rose); }
+.admin-login-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 20px;
+}
+.admin-login-icon {
+  width: 72px; height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--accent-blue-pale), var(--accent-purple-pale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+.admin-login-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-dark);
+}
+.admin-login-sub { font-size: 0.87rem; color: var(--text-soft); text-align: center; }
+.admin-login-form { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.admin-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 24px 16px;
+  overflow-x: auto;
+}
+.admin-tab {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+  border: none;
+  background: none;
+  flex-shrink: 0;
+}
+.admin-tab.active { background: var(--accent-blue-pale); color: var(--accent-blue); }
+.admin-tab:hover:not(.active) { background: var(--bg-soft); color: var(--text-dark); }
+.admin-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 24px;
+}
+.admin-body::-webkit-scrollbar { width: 4px; }
+.admin-body::-webkit-scrollbar-thumb { background: var(--accent-blue-pale); border-radius: 99px; }
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+.admin-section-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-pale);
+  margin: 20px 0 12px;
+}
+.admin-field {
+  margin-bottom: 14px;
+}
+.admin-label { font-size: 0.8rem; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; display: block; }
+.admin-input, .admin-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-soft);
+  font-family: var(--font-body);
+  font-size: 0.87rem;
+  color: var(--text-dark);
+  transition: var(--transition-fast);
+  outline: none;
+}
+.admin-input:focus, .admin-textarea:focus {
+  border-color: var(--accent-blue);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+.admin-textarea { resize: vertical; min-height: 80px; }
+.admin-save-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.admin-save-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(59,130,246,0.4); }
+.admin-delete-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: rgba(244,63,94,0.1);
+  color: var(--accent-rose);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-fast);
+}
+.admin-delete-btn:hover { background: rgba(244,63,94,0.2); }
+.admin-add-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--accent-blue-pale);
+  color: var(--accent-blue);
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px dashed rgba(59,130,246,0.3);
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.admin-add-btn:hover { background: var(--accent-blue); color: white; border-style: solid; border-color: var(--accent-blue); }
+.admin-item {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 10px;
+  transition: var(--transition-fast);
+}
+.admin-item:hover { border-color: rgba(59,130,246,0.2); }
+.admin-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.admin-item-name { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+.admin-item-actions { display: flex; gap: 6px; }
+.admin-edit-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--accent-blue-pale);
+  color: var(--accent-blue);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-fast);
+}
+.admin-edit-btn:hover { background: var(--accent-blue); color: white; }
+.admin-img-preview {
+  width: 100%;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-top: 6px;
+  border: 1px solid var(--border-soft);
+}
+.admin-share-box {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--accent-blue-pale);
+  border: 1px solid rgba(59,130,246,0.2);
+  font-size: 0.82rem;
+  color: var(--accent-blue);
+  word-break: break-all;
+  margin-top: 8px;
+}
+.admin-share-box strong { display: block; margin-bottom: 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.admin-copy-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--accent-blue);
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-fast);
+}
+.admin-copy-btn:hover { opacity: 0.85; }
+.admin-logout-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(244,63,94,0.1);
+  color: var(--accent-rose);
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-fast);
+  margin-top: 12px;
+}
+.admin-logout-btn:hover { background: rgba(244,63,94,0.2); }
+.admin-footer {
+  padding: 0 24px 16px;
+  flex-shrink: 0;
+}
+.admin-hidden-content { display: none; }
+.admin-hidden-content.logged-in { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+/* ===== LOADING OVERLAY ===== */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-main);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+.page-loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  animation: loader-pulse 1.5s ease-in-out infinite;
+}
+@keyframes loader-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.loader-bar {
+  width: 200px; height: 3px;
+  background: var(--accent-blue-pale);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  border-radius: 99px;
+  animation: loader-fill 1.5s ease-in-out forwards;
+}
+@keyframes loader-fill {
+  0% { width: 0%; }
+  70% { width: 80%; }
+  100% { width: 100%; }
+}
+
+/* ===== SECTION DECORATORS ===== */
+.section-deco {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+}
+.deco-blue { background: radial-gradient(circle, var(--accent-blue-pale), transparent 70%); }
+.deco-purple { background: radial-gradient(circle, var(--accent-purple-pale), transparent 70%); }
+
+/* ===== CHAR ANIMATION ===== */
+.char-animate span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: char-rise 0.5s cubic-bezier(0.23,1,0.32,1) forwards;
+}
+@keyframes char-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MEDIA QUERIES ===== */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-images { height: 380px; order: -1; }
+  .programs-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .news-grid { grid-template-columns: 1fr 1fr; }
+  .news-card.featured { grid-column: span 2; }
+  .events-grid { grid-template-columns: 1fr; }
+  .events-visual { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --nav-height: 64px; }
+  .hero-content { grid-template-columns: 1fr; text-align: center; padding: 60px 0; }
+  .hero-visual { display: none; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(4), .gallery-item:nth-child(7) { grid-column: span 1; grid-row: span 1; }
+  .gallery-grid > * { height: 180px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-card.featured { grid-column: span 1; }
+  .testimonial-card { width: calc(85vw - 48px); }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .nav-links, .nav-phone, .btn-primary.nav-btn { display: none; }
+  .hamburger { display: flex; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: span 1; }
+  .about-features { grid-template-columns: 1fr; }
+  .contact-form-wrap { padding: 24px; }
+  .hero-float-card { display: none; }
+  .programs-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .news-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card { padding: 20px 16px; }
+  .stat-number { font-size: 2.2rem; }
+  #admin-panel { width: 100vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">Sarbon</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- AMBIENT BACKGROUND -->
+<div class="ambient-bg">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <div class="ambient-orb orb-4"></div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <img src="" alt="Gallery" id="lightboxImg">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">🏫</div>
+      <span id="nav-school-name">Sarbon</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" class="nav-link">Haqimizda</a>
+      <a href="#programs" class="nav-link">Ta'lim</a>
+      <a href="#teachers" class="nav-link">O'qituvchilar</a>
+      <a href="#news" class="nav-link">Yangiliklar</a>
+      <a href="#gallery" class="nav-link">Galereya</a>
+      <a href="#events" class="nav-link">Tadbirlar</a>
+      <a href="#contact" class="nav-link">Aloqa</a>
+    </div>
+    <div class="nav-cta">
+      <a id="nav-phone-link" href="tel:+998901234567" class="nav-phone" id="navPhone">+998 90 123 45 67</a>
+      <a href="#contact" class="btn-primary nav-btn">Ariza topshirish</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="nav-link" onclick="toggleMobile()">Haqimizda</a>
+  <a href="#programs" class="nav-link" onclick="toggleMobile()">Ta'lim</a>
+  <a href="#teachers" class="nav-link" onclick="toggleMobile()">O'qituvchilar</a>
+  <a href="#news" class="nav-link" onclick="toggleMobile()">Yangiliklar</a>
+  <a href="#gallery" class="nav-link" onclick="toggleMobile()">Galereya</a>
+  <a href="#contact" class="nav-link" onclick="toggleMobile()">Aloqa</a>
+</div>
+
+<!-- HERO SECTION -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span id="hero-badge-text">O'zbekistonning yetakchi maktabi</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="line" id="hero-title-1">Kelajakni</span>
+          <span class="line" id="hero-title-2"><span class="gradient-text" id="hero-title-grad">Bilim bilan</span></span>
+          <span class="line" id="hero-title-3">Yarating</span>
+        </h1>
+        <p class="hero-desc" id="hero-desc">Sarbon maktabi — zamonaviy ta'lim, yuksak axloq va innovatsion yondashuv asosida kelajak avlodni shakllantiradi. Har bir o'quvchining salohiyatini maksimal darajada rivojlantiramiz.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">
+            <span>Ariza topshirish</span>
+            <span>→</span>
+          </a>
+          <a href="#about" class="btn-secondary">
+            <span>Ko'proq bilish</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num counter" data-target="1200" id="stat-students">0</span>
+            <span class="hero-stat-label">O'quvchilar</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num counter" data-target="85" id="stat-teachers">0</span>
+            <span class="hero-stat-label">O'qituvchilar</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num counter" data-target="15" id="stat-years">0</span>
+            <span class="hero-stat-label">Yillik tajriba</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format&fit=crop" alt="Sarbon maktabi" id="hero-main-img">
+        </div>
+        <div class="hero-float-card card-1 glass">
+          <div class="card-icon card-icon-blue">🏆</div>
+          <div class="card-text">
+            <span class="card-num">98%</span>
+            <span class="card-label">O'tish ko'rsatkichi</span>
+          </div>
+        </div>
+        <div class="hero-float-card card-2 glass">
+          <div class="card-icon card-icon-purple">⭐</div>
+          <div class="card-text">
+            <span class="card-num">4.9</span>
+            <span class="card-label">Ota-onalar baholashi</span>
+          </div>
+        </div>
+        <div class="hero-float-card card-3 glass">
+          <div class="card-icon card-icon-teal">📚</div>
+          <div class="card-text">
+            <span class="card-num">50+</span>
+            <span class="card-label">To'garaklar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <span>Pastga aylantiring</span>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card fade-up">
+        <span class="stat-emoji">👨‍🎓</span>
+        <span class="stat-number"><span class="counter" data-target="1200">0</span><span class="stat-suffix">+</span></span>
+        <div class="stat-label">Bitiruvchilar</div>
+      </div>
+      <div class="stat-card fade-up delay-1">
+        <span class="stat-emoji">🎖️</span>
+        <span class="stat-number"><span class="counter" data-target="200">0</span><span class="stat-suffix">+</span></span>
+        <div class="stat-label">Olimpiada g'oliblari</div>
+      </div>
+      <div class="stat-card fade-up delay-2">
+        <span class="stat-emoji">🌍</span>
+        <span class="stat-number"><span class="counter" data-target="30">0</span><span class="stat-suffix">+</span></span>
+        <div class="stat-label">Xalqaro yutuqlar</div>
+      </div>
+      <div class="stat-card fade-up delay-3">
+        <span class="stat-emoji">🏆</span>
+        <span class="stat-number"><span class="counter" data-target="98">0</span><span class="stat-suffix">%</span></span>
+        <div class="stat-label">Oliy ta'limga o'tish</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images fade-left">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop" alt="Sarbon maktabi" id="about-img-main">
+        </div>
+        <div class="about-img-secondary">
+          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&auto=format&fit=crop" alt="O'qituvchi" id="about-img-secondary">
+        </div>
+        <div class="about-badge-float">
+          <span class="about-badge-num">15+</span>
+          <span class="about-badge-text">Yillik tajriba</span>
+        </div>
+      </div>
+      <div class="about-content fade-right">
+        <span class="section-tag tag-blue">✦ Biz haqimizda</span>
+        <h2 class="section-title" id="about-title">Sarbon maktabi — <em>sifatli ta'lim</em> markazi</h2>
+        <p class="section-subtitle" id="about-desc">2009-yildan buyon biz zamonaviy ta'lim metodologiyasi asosida o'quvchilarni rivojlantirmoqdamiz. Bizning maqsadimiz — har bir bolani uning qobiliyatlari va qiziqishlari asosida shakllantirish va kelajak uchun tayyorlash.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feature-dot">🎓</div>
+            <span class="feature-text">Davlat va xalqaro sertifikatlangan ta'lim dasturlari</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot">💻</div>
+            <span class="feature-text">Zamonaviy raqamli texnologiyalar bilan jihozlangan sinflar</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot">🏋️</div>
+            <span class="feature-text">Sport zali va ochiq hovlida jismoniy tarbiya</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot">🎨</div>
+            <span class="feature-text">San'at, musiqa va ijodiy to'garaklar</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot">🍎</div>
+            <span class="feature-text">Sog'lom va to'g'ri ovqatlanish tashkil etilgan</span>
+          </div>
+          <div class="about-feature">
+            <div class="feature-dot">🚌</div>
+            <span class="feature-text">Qulay joylarda transport xizmati mavjud</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; margin-top:28px; flex-wrap:wrap;">
+          <a href="#contact" class="btn-primary">Biz bilan bog'lanish →</a>
+          <a href="#programs" class="btn-secondary">Ta'lim dasturlari</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS SECTION -->
+<section id="programs">
+  <div class="container">
+    <div class="programs-header fade-up">
+      <div>
+        <span class="section-tag tag-purple">✦ Ta'lim dasturlari</span>
+        <h2 class="section-title">Keng qamrovli<br><em>o'quv dasturlari</em></h2>
+      </div>
+      <a href="#contact" class="btn-secondary">Barchasini ko'rish →</a>
+    </div>
+    <div class="programs-grid" id="programsGrid">
+      <!-- Programs rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS SECTION -->
+<section id="teachers">
+  <div class="teachers-bg"></div>
+  <div class="container">
+    <div class="teachers-header fade-up">
+      <span class="section-tag tag-teal">✦ Jamoamiz</span>
+      <h2 class="section-title">Tajribali <em>o'qituvchilar</em></h2>
+      <p class="section-subtitle">Bizning mutaxassis o'qituvchilarimiz har bir o'quvchini individual yondashuv bilan o'rgatadi va rivojlantiradi.</p>
+    </div>
+  </div>
+  <div class="teachers-track-wrap">
+    <div class="teachers-track" id="teachersTrack">
+      <!-- Teachers rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- NEWS SECTION -->
+<section id="news">
+  <div class="container">
+    <div class="news-header fade-up">
+      <div>
+        <span class="section-tag tag-blue">✦ So'nggi yangiliklar</span>
+        <h2 class="section-title">Maktab <em>hayoti</em></h2>
+      </div>
+      <a href="#" class="btn-secondary">Barcha yangiliklar →</a>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <!-- News rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header fade-up">
+      <span class="section-tag tag-purple">✦ Foto galereya</span>
+      <h2 class="section-title">Maktab <em>manzaralari</em></h2>
+      <p class="section-subtitle" style="margin: 0 auto;">Sarbon maktabidagi kundalik hayot, bayramlar va sport tadbirlaridan suratlar.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Gallery rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS SECTION -->
+<section id="events">
+  <div class="container">
+    <div class="fade-up" style="margin-bottom: 48px;">
+      <span class="section-tag tag-teal">✦ Tadbirlar</span>
+      <h2 class="section-title">Yaqinlashayotgan <em>tadbirlar</em></h2>
+    </div>
+    <div class="events-grid">
+      <div>
+        <div class="events-list" id="eventsList">
+          <!-- Events rendered by JS -->
+        </div>
+      </div>
+      <div class="events-visual" style="position:relative;">
+        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&auto=format&fit=crop" alt="Tadbir" style="width:100%;height:100%;object-fit:cover;" id="events-visual-img">
+        <div class="events-visual-overlay">
+          <div class="events-visual-text">
+            <div class="events-visual-title" id="events-visual-title">2024/2025 O'quv yili</div>
+            <div class="events-visual-sub" id="events-visual-sub">Yangi imkoniyatlar va yutuqlar sizni kutmoqda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header fade-up">
+      <span class="section-tag tag-blue">✦ Fikr-mulohazalar</span>
+      <h2 class="section-title">Ota-onalar <em>fikrlari</em></h2>
+      <p class="section-subtitle" style="margin: 0 auto;">Sarbon maktabiga ishonib farzandlarini topshirgan oilalarning halol fikrlari.</p>
+    </div>
+    <div class="testimonials-slider">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <!-- Testimonials rendered by JS -->
+      </div>
+    </div>
+    <div class="testimonials-dots" id="testimonialsDots"></div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-up" style="margin-bottom: 48px; text-align: center;">
+      <span class="section-tag tag-purple">✦ Bog'lanish</span>
+      <h2 class="section-title">Biz bilan <em>aloqaga chiqing</em></h2>
+      <p class="section-subtitle" style="margin: 0 auto;">Savollaringiz bormi? Biz yordam berishga tayyormiz.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-left">
+        <span class="section-tag tag-teal">📍 Manzilimiz</span>
+        <h3 class="section-title" style="font-size:1.8rem;" id="contact-title">Sarbon maktabi</h3>
+        <p class="section-subtitle" id="contact-sub">Biz bilan bog'laning — ariza topshirish, savollar yoki hamkorlik bo'yicha.</p>
+        <div class="contact-info-cards">
+          <div class="contact-info-card">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-info-text" id="contact-address">Toshkent sh., Yunusobod tumani, 12-mavze, 45-uy</div>
+              <div class="contact-info-sub">Manzil</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-info-text" id="contact-phone">+998 90 123 45 67</div>
+              <div class="contact-info-sub">Telefon</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-info-text" id="contact-email">info@sarbon.uz</div>
+              <div class="contact-info-sub">Email</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-info-text" id="contact-hours">Dush–Shanba: 08:00–18:00</div>
+              <div class="contact-info-sub">Ish vaqti</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap fade-right">
+        <h3 class="contact-form-title">Ariza jo'nating</h3>
+        <p class="contact-form-sub">Formani to'ldiring, biz 24 soat ichida sizga murojaat qilamiz.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Ism</label>
+            <input class="form-input" type="text" placeholder="Ismingiз">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Familiya</label>
+            <input class="form-input" type="text" placeholder="Familiyangiz">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefon</label>
+            <input class="form-input" type="tel" placeholder="+998 __ ___ __ __">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sinf</label>
+            <select class="form-select">
+              <option>1-sinf</option>
+              <option>2-sinf</option>
+              <option>3-sinf</option>
+              <option>4-sinf</option>
+              <option>5-sinf</option>
+              <option>6-sinf</option>
+              <option>7-sinf</option>
+              <option>8-sinf</option>
+              <option>9-sinf</option>
+              <option>10-sinf</option>
+              <option>11-sinf</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Xabar</label>
+            <textarea class="form-textarea" placeholder="Savolingiz yoki xabaringiz..."></textarea>
+          </div>
+        </div>
+        <button class="form-submit" onclick="submitForm(event)">Ariza yuborish ✉️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map-section">
+  <div class="container">
+    <div class="map-wrap fade-up">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.3!2d69.279!3d41.299!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE3JzU2LjQiTiA2OcKwMTYnNDQuNCJF!5e0!3m2!1suz!2suz!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Sarbon maktabi joylashuvi">
+      </iframe>
+      <div class="map-overlay-card">
+        <div class="map-card-title" id="map-title">Sarbon Maktabi</div>
+        <div class="map-card-addr" id="map-addr">Toshkent, Yunusobod tumani</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-glow"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">🏫</div>
+          <span id="footer-school-name">Sarbon Maktabi</span>
+        </div>
+        <p class="footer-desc" id="footer-desc">Zamonaviy ta'lim, yuksak axloq va innovatsion yondashuv asosida kelajak avlodni shakllantirish.</p>
+        <div class="footer-socials">
+          <div class="footer-social" onclick="openSocial('telegram')">✈️</div>
+          <div class="footer-social" onclick="openSocial('instagram')">📸</div>
+          <div class="footer-social" onclick="openSocial('youtube')">▶️</div>
+          <div class="footer-social" onclick="openSocial('facebook')">👤</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Maktab</div>
+        <div class="footer-links">
+          <a href="#about" class="footer-link">Biz haqimizda</a>
+          <a href="#programs" class="footer-link">Ta'lim dasturlari</a>
+          <a href="#teachers" class="footer-link">O'qituvchilar</a>
+          <a href="#gallery" class="footer-link">Galereya</a>
+          <a href="#news" class="footer-link">Yangiliklar</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Ta'lim</div>
+        <div class="footer-links">
+          <a href="#programs" class="footer-link">Boshlang'ich sinf</a>
+          <a href="#programs" class="footer-link">O'rta sinf</a>
+          <a href="#programs" class="footer-link">Yuqori sinf</a>
+          <a href="#programs" class="footer-link">To'garaklar</a>
+          <a href="#programs" class="footer-link">Chet tili</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Aloqa</div>
+        <div class="footer-links">
+          <span class="footer-link" id="footer-phone">+998 90 123 45 67</span>
+          <span class="footer-link" id="footer-email">info@sarbon.uz</span>
+          <span class="footer-link" id="footer-address">Toshkent, Yunusobod</span>
+          <a href="#contact" class="footer-link">Ariza topshirish</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 Sarbon Maktabi. Barcha huquqlar himoyalangan.</span>
+      <div class="footer-legal">
+        <a href="#">Maxfiylik siyosati</a>
+        <a href="#">Foydalanish shartlari</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ADMIN TRIGGER (hidden dot bottom-right) -->
+<button id="admin-trigger" onclick="openAdmin()" title=""></button>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-header">
+    <div class="admin-header-top">
+      <div class="admin-title">
+        <div class="admin-title-icon">⚙️</div>
+        Admin Panel
+      </div>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div id="adminLoginWrap" class="admin-login-wrap">
+    <div class="admin-login-icon">🔐</div>
+    <div class="admin-login-title">Kirish</div>
+    <p class="admin-login-sub">Admin paneliga kirish uchun parolni kiriting</p>
+    <div class="admin-login-form">
+      <div class="admin-field">
+        <label class="admin-label">Parol</label>
+        <input class="admin-input" type="password" id="adminPassword" placeholder="Parolni kiriting..." onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="admin-save-btn" onclick="adminLogin()">🔓 Kirish</button>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTENT (after login) -->
+  <div id="adminContent" class="admin-hidden-content">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('general')">Asosiy</button>
+      <button class="admin-tab" onclick="switchTab('programs')">Ta'lim</button>
+      <button class="admin-tab" onclick="switchTab('teachers')">O'qituvchilar</button>
+      <button class="admin-tab" onclick="switchTab('news')">Yangiliklar</button>
+      <button class="admin-tab" onclick="switchTab('gallery')">Galereya</button>
+      <button class="admin-tab" onclick="switchTab('events')">Tadbirlar</button>
+      <button class="admin-tab" onclick="switchTab('sync')">Sinxronizatsiya</button>
+    </div>
+
+    <div class="admin-body">
+      <!-- GENERAL TAB -->
+      <div class="admin-section active" id="tab-general">
+        <p class="admin-section-title">Umumiy ma'lumotlar</p>
+        <div class="admin-field">
+          <label class="admin-label">Maktab nomi</label>
+          <input class="admin-input" id="a-school-name" value="Sarbon Maktabi">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Sarlavha — qator 1</label>
+          <input class="admin-input" id="a-hero-t1" value="Kelajakni">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Sarlavha — qator 2 (gradient)</label>
+          <input class="admin-input" id="a-hero-t2" value="Bilim bilan">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Sarlavha — qator 3</label>
+          <input class="admin-input" id="a-hero-t3" value="Yarating">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Qisqa tavsif (badge)</label>
+          <input class="admin-input" id="a-badge" value="O'zbekistonning yetakchi maktabi">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Hero tavsif matni</label>
+          <textarea class="admin-textarea" id="a-hero-desc">Sarbon maktabi — zamonaviy ta'lim, yuksak axloq va innovatsion yondashuv asosida kelajak avlodni shakllantiradi. Har bir o'quvchining salohiyatini maksimal darajada rivojlantiramiz.</textarea>
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Hero asosiy rasm (URL)</label>
+          <input class="admin-input" id="a-hero-img" value="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format&fit=crop">
+          <img class="admin-img-preview" id="a-hero-img-preview" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format&fit=crop" alt="">
+        </div>
+        <p class="admin-section-title">Aloqa ma'lumotlari</p>
+        <div class="admin-field">
+          <label class="admin-label">Telefon</label>
+          <input class="admin-input" id="a-phone" value="+998 90 123 45 67">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Email</label>
+          <input class="admin-input" id="a-email" value="info@sarbon.uz">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Manzil</label>
+          <input class="admin-input" id="a-address" value="Toshkent sh., Yunusobod tumani, 12-mavze, 45-uy">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Ish vaqti</label>
+          <input class="admin-input" id="a-hours" value="Dush–Shanba: 08:00–18:00">
+        </div>
+        <p class="admin-section-title">Haqimizda bo'limi</p>
+        <div class="admin-field">
+          <label class="admin-label">Sarlavha</label>
+          <input class="admin-input" id="a-about-title" value="Sarbon maktabi — sifatli ta'lim markazi">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Tavsif</label>
+          <textarea class="admin-textarea" id="a-about-desc">2009-yildan buyon biz zamonaviy ta'lim metodologiyasi asosida o'quvchilarni rivojlantirmoqdamiz. Bizning maqsadimiz — har bir bolani uning qobiliyatlari va qiziqishlari asosida shakllantirish va kelajak uchun tayyorlash.</textarea>
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Asosiy rasm (URL)</label>
+          <input class="admin-input" id="a-about-img1" value="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop">
+          <img class="admin-img-preview" id="a-about-img1-preview" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop" alt="">
+        </div>
+        <div class="admin-field">
+          <label class="admin-label">Ikkinchi rasm (URL)</label>
+          <input class="admin-input" id="a-about-img2" value="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&auto=format&fit=crop">
+          <img class="admin-img-preview" id="a-about-img2-preview" src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&auto=format&fit=crop" alt="">
+        </div>
+        <button class="admin-save-btn" onclick="saveGeneral()">💾 Saqlash</button>
+        <button class="admin-logout-btn" onclick="adminLogout()">🚪 Chiqish</button>
+      </div>
+
+      <!-- PROGRAMS TAB -->
+      <div class="admin-section" id="tab-programs">
+        <p class="admin-section-title">Ta'lim dasturlari</p>
+        <div id="a-programs-list"></div>
+        <button class="admin-add-btn" onclick="addProgram()">+ Yangi dastur qo'shish</button>
+      </div>
+
+      <!-- TEACHERS TAB -->
+      <div class="admin-section" id="tab-teachers">
+        <p class="admin-section-title">O'qituvchilar</p>
+        <div id="a-teachers-list"></div>
+        <button class="admin-add-btn" onclick="addTeacher()">+ Yangi o'qituvchi qo'shish</button>
+      </div>
+
+      <!-- NEWS TAB -->
+      <div class="admin-section" id="tab-news">
+        <p class="admin-section-title">Yangiliklar</p>
+        <div id="a-news-list"></div>
+        <button class="admin-add-btn" onclick="addNews()">+ Yangi xabar qo'shish</button>
+      </div>
+
+      <!-- GALLERY TAB -->
+      <div class="admin-section" id="tab-gallery">
+        <p class="admin-section-title">Galereya rasmlari</p>
+        <div id="a-gallery-list"></div>
+        <button class="admin-add-btn" onclick="addGallery()">+ Yangi rasm qo'shish</button>
+      </div>
+
+      <!-- EVENTS TAB -->
+      <div class="admin-section" id="tab-events">
+        <p class="admin-section-title">Tadbirlar</p>
+        <div id="a-events-list"></div>
+        <button class="admin-add-btn" onclick="addEvent()">+ Yangi tadbir qo'shish</button>
+      </div>
+
+      <!-- SYNC TAB -->
+      <div class="admin-section" id="tab-sync">
+        <p class="admin-section-title">Sinxronizatsiya</p>
+        <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:16px;line-height:1.6;">
+          Ma'lumotlarni barcha foydalanuvchilar ko'rishi uchun "Nashr etish" tugmasini bosing. Keyin yaratilgan havolani saytga tashrif buyuruvchilar bilan ulashing.
+        </p>
+        <button class="admin-save-btn" onclick="publishData()" id="publishBtn">🌐 Nashr etish (JSONBin)</button>
+        <div id="shareUrlWrap" style="display:none; margin-top:16px;">
+          <div class="admin-share-box">
+            <strong>Sayt havolasi (barcha uchun)</strong>
+            <span id="shareUrlText"></span>
+          </div>
+          <button class="admin-copy-btn" onclick="copyShareUrl()">📋 Havolani nusxalash</button>
+        </div>
+        <div style="margin-top:20px;padding:14px;border-radius:10px;background:var(--accent-blue-pale);border:1px solid rgba(59,130,246,0.2);">
+          <p style="font-size:0.8rem;font-weight:700;color:var(--accent-blue);margin-bottom:6px;">ℹ️ Qanday ishlaydi?</p>
+          <p style="font-size:0.78rem;color:var(--text-soft);line-height:1.6;">
+            1. "Nashr etish" tugmasini bosing<br>
+            2. Yaratilgan havolani nusxalang<br>
+            3. O'sha havola orqali saytni ochadigan barcha odamlar sizning kiritgan ma'lumotlaringizni ko'radi<br>
+            4. Har safar yangilanganda qayta nashr eting
+          </p>
+        </div>
+        <div style="margin-top:16px;">
+          <p class="admin-section-title">Ma'lumotlarni yuklash</p>
+          <div class="admin-field">
+            <label class="admin-label">JSONBin ID (mavjud bo'lsa)</label>
+            <input class="admin-input" id="a-bin-id" placeholder="xxxxxxxxxxxxxxxxxx">
+          </div>
+          <button class="admin-save-btn" style="background:linear-gradient(135deg,var(--accent-teal),var(--accent-blue));" onclick="loadFromBin()">📥 JSONBin'dan yuklash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// SARBON MAKTABI — FULL JAVASCRIPT
+// ============================================================
+
+// ===== DEFAULT DATA =====
+const DEFAULT_DATA = {
+  general: {
+    schoolName: "Sarbon Maktabi",
+    heroTitle1: "Kelajakni",
+    heroTitle2: "Bilim bilan",
+    heroTitle3: "Yarating",
+    heroBadge: "O'zbekistonning yetakchi maktabi",
+    heroDesc: "Sarbon maktabi — zamonaviy ta'lim, yuksak axloq va innovatsion yondashuv asosida kelajak avlodni shakllantiradi. Har bir o'quvchining salohiyatini maksimal darajada rivojlantiramiz.",
+    heroImg: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format&fit=crop",
+    aboutTitle: "Sarbon maktabi — sifatli ta'lim markazi",
+    aboutDesc: "2009-yildan buyon biz zamonaviy ta'lim metodologiyasi asosida o'quvchilarni rivojlantirmoqdamiz. Bizning maqsadimiz — har bir bolani uning qobiliyatlari va qiziqishlari asosida shakllantirish va kelajak uchun tayyorlash.",
+    aboutImg1: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&auto=format&fit=crop",
+    aboutImg2: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&auto=format&fit=crop",
+    phone: "+998 90 123 45 67",
+    email: "info@sarbon.uz",
+    address: "Toshkent sh., Yunusobod tumani, 12-mavze, 45-uy",
+    hours: "Dush–Shanba: 08:00–18:00"
+  },
+  programs: [
+    { id: 1, title: "Boshlang'ich ta'lim", desc: "1–4 sinflar uchun asosiy ta'lim. O'qish, yozish, matematika va tabiat fanlari.", img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&auto=format&fit=crop", badge: "1–4 sinf", icon: "🌱", students: "320", duration: "4 yil" },
+    { id: 2, title: "O'rta ta'lim", desc: "5–9 sinflar uchun keng qamrovli ta'lim dasturi. Barcha asosiy fanlar va qo'shimcha kurslar.", img: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=500&auto=format&fit=crop", badge: "5–9 sinf", icon: "📚", students: "540", duration: "5 yil" },
+    { id: 3, title: "Yuqori ta'lim", desc: "10–11 sinflar uchun chuqurlashtirilgan fanlar va oliy ta'limga tayyorlov kurslari.", img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&auto=format&fit=crop", badge: "10–11 sinf", icon: "🎓", students: "280", duration: "2 yil" },
+    { id: 4, title: "Chet tillari", desc: "Ingliz, rus va xitoy tillari bo'yicha intensiv kurslar. Sertifikatli o'qituvchilar.", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&auto=format&fit=crop", badge: "Barcha sinflar", icon: "🌍", students: "400", duration: "Har yil" },
+    { id: 5, title: "IT va Dasturlash", desc: "Python, robototexnika, web-dizayn. Zamonaviy texnologiyalar bilan ishlash ko'nikmalari.", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&auto=format&fit=crop", badge: "5–11 sinf", icon: "💻", students: "180", duration: "Yil davomida" },
+    { id: 6, title: "Sport va Sanʼat", desc: "Futbol, basketbol, gimnastika, rasm va musiqa to'garaklari. Iqtidor va salomatlik.", img: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&auto=format&fit=crop", badge: "Barcha sinflar", icon: "⚽", students: "500", duration: "Yil davomida" }
+  ],
+  teachers: [
+    { id: 1, name: "Nodira Yusupova", subject: "Matematika", exp: "12 yillik tajriba", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&facepad=2&faces=1" },
+    { id: 2, name: "Jasur Xasanov", subject: "Fizika", exp: "9 yillik tajriba", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop" },
+    { id: 3, name: "Malika Rahimova", subject: "Ingliz tili", exp: "7 yillik tajriba", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop" },
+    { id: 4, name: "Sherzod Mirzayev", subject: "Tarix", exp: "15 yillik tajriba", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop" },
+    { id: 5, name: "Dilnoza Toshmatova", subject: "Biologiya", exp: "11 yillik tajriba", img: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=400&auto=format&fit=crop" },
+    { id: 6, name: "Alisher Nazarov", subject: "Kimyo", exp: "8 yillik tajriba", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop" },
+    { id: 7, name: "Zulfiya Karimova", subject: "O'zbek tili", exp: "14 yillik tajriba", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop" },
+    { id: 8, name: "Bobur Eshmatov", subject: "Informatika", exp: "6 yillik tajriba", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop" }
+  ],
+  news: [
+    { id: 1, title: "Sarbon o'quvchilari respublika olimpiadasida 1-o'rinni egalladi!", desc: "Bu yil o'tkazilgan matematika olimpiadasida bizning o'quvchilarimiz barcha ko'rsatkichlarni yangiladi.", img: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=600&auto=format&fit=crop", date: "15 Noyabr 2024", cat: "Yutuqlar", featured: true },
+    { id: 2, title: "Yangi IT laboratoriyasi ochildi", desc: "100 ta zamonaviy kompyuter bilan jihozlangan yangi IT lab dasturchilik kurslarini yanada kuchaytiради.", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&auto=format&fit=crop", date: "10 Noyabr 2024", cat: "Infratuzilma", featured: false },
+    { id: 3, title: "Sport mavsumi iqtidorli o'yinchilarni aniqladi", desc: "Kuzgi sport musobaqalari muvaffaqiyatli yakunlandi, ko'plab o'quvchilar yuqori natijalarga erishdi.", img: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&auto=format&fit=crop", date: "5 Noyabr 2024", cat: "Sport", featured: false }
+  ],
+  gallery: [
+    { id: 1, url: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&auto=format&fit=crop", alt: "Sinf xonasi" },
+    { id: 2, url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&auto=format&fit=crop", alt: "O'quvchilar" },
+    { id: 3, url: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=500&auto=format&fit=crop", alt: "Dars" },
+    { id: 4, url: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=700&auto=format&fit=crop", alt: "Tadbir" },
+    { id: 5, url: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&auto=format&fit=crop", alt: "Kutubxona" },
+    { id: 6, url: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&auto=format&fit=crop", alt: "Sport" },
+    { id: 7, url: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&auto=format&fit=crop", alt: "IT dars" },
+    { id: 8, url: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&auto=format&fit=crop", alt: "O'qituvchi" }
+  ],
+  events: [
+    { id: 1, day: "25", month: "Nov", name: "Yillik fan olimpiadasi", place: "Asosiy auditoriya", time: "09:00", color: "blue" },
+    { id: 2, day: "02", month: "Dec", name: "Ota-onalar majlisi", place: "Konferentsiya zali", time: "17:00", color: "purple" },
+    { id: 3, day: "10", month: "Dec", name: "Qishliq sport o'yinlari", place: "Sport maydoni", time: "10:00", color: "teal" },
+    { id: 4, day: "20", month: "Dec", name: "Yangi yil kechasi", place: "Aktova zali", time: "15:00", color: "blue" },
+    { id: 5, day: "15", month: "Jan", name: "Baxt va salomatlik kuni", place: "Ochiq maydon", time: "11:00", color: "purple" }
+  ],
+  testimonials: [
+    { id: 1, text: "Farzandim Sarbon maktabida 3 yil o'qidi. O'zgarishlar ajoyib — matematikadan olympiadaga kirdi, ingliz tilini a'lo darajada o'rgandi. Maktab jamoasi nihoyatda professional.", author: "Kamola Umarova", role: "Ota-ona, 7-sinf", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop" },
+    { id: 2, text: "Sarbon — bu oddiy maktab emas, bu kelajak markazi. O'qituvchilar har bir bola bilan individual ishlaydi. Bolam maktabga borishni sevadi, bu eng muhim narsa.", author: "Behruz Nazarov", role: "Ota-ona, 5-sinf", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop" },
+    { id: 3, text: "IT va dasturlash kurslari juda yuqori sifatli. O'g'lim 10-sinfda Python'ni professionallarcha o'rgandi. Endi university kirish imtihonlariga tayyor.", author: "Maftuna Aliyeva", role: "Ota-ona, 10-sinf", avatar: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=100&auto=format&fit=crop" },
+    { id: 4, text: "Sport va san'at to'garaklari ham a'lo. Qizim rasm chizishni va gimnastikani bir vaqtda o'rganyapti. Maktab infratuzilmasi juda zamonaviy.", author: "Dilshod Yuldashev", role: "Ota-ona, 4-sinf", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" },
+    { id: 5, text: "Bolam 1-sinfdan o'qimoqda, hozir 9-sinfda. 9 yil davomida maktabdan hech qachon mamnun bo'lmaganimiz yo'q. Pedagoglar yuragi keng, mehribon odamlar.", author: "Sabohat Ismoilova", role: "Ota-ona, 9-sinf", avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop" }
+  ]
+};
+
+// ===== APP STATE =====
+let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let isAdminLoggedIn = false;
+let testimonialIndex = 0;
+let binId = null;
+const ADMIN_PASSWORD = "sarbon2024";
+const JSONBIN_API = "https://api.jsonbin.io/v3/b";
+
+// ===== INITIALIZE =====
+window.addEventListener('DOMContentLoaded', () => {
+  initLoader();
+  initFromUrl();
+  createParticles();
+  initScrollAnimations();
+  initNavbar();
+  initCounters();
+  initTestimonials();
+  renderAll();
+});
+
+function initLoader() {
+  setTimeout(() => {
+    document.getElementById('pageLoader').classList.add('hidden');
+  }, 1800);
+}
+
+async function initFromUrl() {
+  const hash = window.location.hash.replace('#', '');
+  if (hash && hash.startsWith('bin=')) {
+    binId = hash.replace('bin=', '');
+    try {
+      const res = await fetch(`${JSONBIN_API}/${binId}/latest`, {
+        headers: { 'X-Access-Key': '' }
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.record) {
+          siteData = json.record;
+          renderAll();
+          showToast('Ma\'lumotlar muvaffaqiyatli yuklandi ✓', 'success');
+        }
+      }
+    } catch(e) {
+      console.log('Using default data');
+    }
+  }
+}
+
+// ===== RENDER ALL =====
+function renderAll() {
+  renderGeneral();
+  renderPrograms();
+  renderTeachers();
+  renderNews();
+  renderGallery();
+  renderEvents();
+  renderTestimonials();
+}
+
+// ===== RENDER GENERAL =====
+function renderGeneral() {
+  const g = siteData.general;
+  // Nav
+  setTextSafe('nav-school-name', g.schoolName);
+  setTextSafe('footer-school-name', g.schoolName);
+  // Hero
+  setTextSafe('hero-badge-text', g.heroBadge);
+  setTextSafe('hero-title-1', g.heroTitle1);
+  setTextSafe('hero-title-grad', g.heroTitle2);
+  setTextSafe('hero-title-3', g.heroTitle3);
+  setTextSafe('hero-desc', g.heroDesc);
+  setSrcSafe('hero-main-img', g.heroImg);
+  // About
+  setTextSafe('about-title', g.aboutTitle);
+  setTextSafe('about-desc', g.aboutDesc);
+  setSrcSafe('about-img-main', g.aboutImg1);
+  setSrcSafe('about-img-secondary', g.aboutImg2);
+  // Contact
+  setTextSafe('contact-address', g.address);
+  setTextSafe('contact-phone', g.phone);
+  setTextSafe('contact-email', g.email);
+  setTextSafe('contact-hours', g.hours);
+  // Footer
+  setTextSafe('footer-phone', g.phone);
+  setTextSafe('footer-email', g.email);
+  setTextSafe('footer-address', g.address);
+  // Map
+  setTextSafe('map-title', g.schoolName);
+  // Nav phone
+  const navPhone = document.getElementById('nav-phone-link');
+  if (navPhone) { navPhone.textContent = g.phone; navPhone.href = 'tel:' + g.phone.replace(/\s/g,''); }
+}
+
+function setTextSafe(id, val) {
+  const el = document.getElementById(id);
+  if (el && val !== undefined) el.textContent = val;
+}
+function setSrcSafe(id, val) {
+  const el = document.getElementById(id);
+  if (el && val) el.src = val;
+}
+
+// ===== RENDER PROGRAMS =====
+function renderPrograms() {
+  const grid = document.getElementById('programsGrid');
+  if (!grid) return;
+  const colors = ['blue','purple','teal','rose','blue','purple'];
+  const bgColors = ['var(--accent-blue-pale)','var(--accent-purple-pale)','var(--accent-teal-pale)','rgba(244,63,94,0.08)','var(--accent-blue-pale)','var(--accent-purple-pale)'];
+  grid.innerHTML = siteData.programs.map((p, i) => `
+    <div class="program-card fade-up delay-${(i % 4) + 1}" style="--delay:${i * 0.1}s;">
+      <div class="program-card-img">
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <div class="program-card-img-overlay"></div>
+        <span class="program-card-badge" style="color:var(--accent-${colors[i] || 'blue'});">${p.badge}</span>
+      </div>
+      <div class="program-card-body">
+        <div class="program-card-icon" style="background:${bgColors[i] || 'var(--accent-blue-pale)'};">${p.icon}</div>
+        <h3 class="program-card-title">${p.title}</h3>
+        <p class="program-card-desc">${p.desc}</p>
+        <div class="program-card-footer">
+          <div class="program-meta">
+            <span class="meta-item">👤 ${p.students}</span>
+            <span class="meta-item">📅 ${p.duration}</span>
+          </div>
+          <div class="program-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  reinitObserver();
+}
+
+// ===== RENDER TEACHERS =====
+function renderTeachers() {
+  const track = document.getElementById('teachersTrack');
+  if (!track) return;
+  const doubled = [...siteData.teachers, ...siteData.teachers];
+  track.innerHTML = doubled.map(t => `
+    <div class="teacher-card">
+      <div class="teacher-card-img">
+        <img src="${t.img}" alt="${t.name}" loading="lazy">
+        <div class="teacher-card-overlay"></div>
+      </div>
+      <div class="teacher-card-body">
+        <div class="teacher-name">${t.name}</div>
+        <div class="teacher-subject">${t.subject}</div>
+        <div class="teacher-exp">🕒 ${t.exp}</div>
+        <div class="teacher-social">
+          <div class="social-btn">📱</div>
+          <div class="social-btn">✉️</div>
+          <div class="social-btn">🌐</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== RENDER NEWS =====
+function renderNews() {
+  const grid = document.getElementById('newsGrid');
+  if (!grid) return;
+  grid.innerHTML = siteData.news.map((n, i) => `
+    <div class="news-card ${n.featured ? 'featured' : ''} fade-up delay-${i + 1}">
+      <div class="news-card-img">
+        <img src="${n.img}" alt="${n.title}" loading="lazy">
+        <span class="news-card-cat">${n.cat}</span>
+      </div>
+      <div class="news-card-body">
+        <div class="news-card-date">📅 ${n.date}</div>
+        <h3 class="news-card-title">${n.title}</h3>
+        <p class="news-card-excerpt">${n.desc}</p>
+        <a href="#" class="news-card-link">Batafsil o'qish →</a>
+      </div>
+    </div>
+  `).join('');
+  reinitObserver();
+}
+
+// ===== RENDER GALLERY =====
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  grid.innerHTML = siteData.gallery.map((g, i) => `
+    <div class="gallery-item fade-up delay-${(i % 5) + 1}" onclick="openLightbox('${g.url}')">
+      <img src="${g.url}" alt="${g.alt}" loading="lazy">
+      <div class="gallery-item-overlay">
+        <div class="gallery-overlay-icon">🔍</div>
+      </div>
+    </div>
+  `).join('');
+  reinitObserver();
+}
+
+// ===== RENDER EVENTS =====
+function renderEvents() {
+  const list = document.getElementById('eventsList');
+  if (!list) return;
+  list.innerHTML = siteData.events.map((e, i) => `
+    <div class="event-item fade-up delay-${(i % 4) + 1}">
+      <div class="event-date-box ${e.color}">
+        <span class="event-day">${e.day}</span>
+        <span class="event-month">${e.month}</span>
+      </div>
+      <div class="event-info">
+        <div class="event-name">${e.name}</div>
+        <div class="event-place">📍 ${e.place}</div>
+      </div>
+      <div class="event-time">🕐 ${e.time}</div>
+    </div>
+  `).join('');
+  reinitObserver();
+}
+
+// ===== RENDER TESTIMONIALS =====
+function renderTestimonials() {
+  const track = document.getElementById('testimonialsTrack');
+  const dots = document.getElementById('testimonialsDots');
+  if (!track) return;
+  track.innerHTML = siteData.testimonials.map(t => `
+    <div class="testimonial-card">
+      <div class="testimonial-stars">
+        ${'<span class="star">★</span>'.repeat(5)}
+      </div>
+      <p class="testimonial-text">${t.text}</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">
+          <img src="${t.avatar}" alt="${t.author}" loading="lazy">
+        </div>
+        <div>
+          <div class="author-name">${t.author}</div>
+          <div class="author-role">${t.role}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  if (dots) {
+    const count = Math.ceil(siteData.testimonials.length / 3);
+    dots.innerHTML = Array.from({length: count}, (_, i) =>
+      `<button class="t-dot ${i === 0 ? 'active' : ''}" onclick="goTestimonial(${i})"></button>`
+    ).join('');
+  }
+  initTestimonials();
+}
+
+function initTestimonials() {
+  const track = document.getElementById('testimonialsTrack');
+  if (!track) return;
+  const total = track.children.length;
+  const perView = window.innerWidth < 768 ? 1 : 3;
+  track.style.transform = `translateX(calc(-${testimonialIndex * (100 / perView)}% - ${testimonialIndex * 24}px))`;
+}
+
+function goTestimonial(i) {
+  testimonialIndex = i;
+  const track = document.getElementById('testimonialsTrack');
+  const dots = document.querySelectorAll('.t-dot');
+  const perView = window.innerWidth < 768 ? 1 : 3;
+  if (track) track.style.transform = `translateX(calc(-${i * (100 / perView)}% - ${i * 24}px))`;
+  dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+}
+
+setInterval(() => {
+  const count = siteData.testimonials.length;
+  const perView = window.innerWidth < 768 ? 1 : 3;
+  const max = Math.max(0, Math.ceil(count / perView) - 1);
+  testimonialIndex = testimonialIndex >= max ? 0 : testimonialIndex + 1;
+  goTestimonial(testimonialIndex);
+}, 5000);
+
+// ===== PARTICLES =====
+function createParticles() {
+  const container = document.getElementById('heroParticles');
+  if (!container) return;
+  const colors = ['#bfdbfe','#ddd6fe','#a7f3d0','#fce7f3','#fed7aa'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 12 + 4;
+    p.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-duration: ${Math.random() * 15 + 10}s;
+      animation-delay: ${Math.random() * -20}s;
+      opacity: ${Math.random() * 0.5 + 0.1};
+    `;
+    container.appendChild(p);
+  }
+}
+
+// ===== SCROLL ANIMATIONS =====
+let observer;
+function initScrollAnimations() {
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in').forEach(el => observer.observe(el));
+}
+
+function reinitObserver() {
+  if (!observer) return;
+  document.querySelectorAll('.fade-up:not(.visible), .fade-left:not(.visible), .fade-right:not(.visible)').forEach(el => observer.observe(el));
+}
+
+// ===== COUNTERS =====
+function initCounters() {
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.done) {
+        e.target.dataset.done = '1';
+        animateCounter(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const start = performance.now();
+  const update = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString();
+  };
+  requestAnimationFrame(update);
+}
+
+// ===== NAVBAR =====
+function initNavbar() {
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+    // Active nav links
+    const sections = document.querySelectorAll('section[id]');
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    document.querySelectorAll('.nav-link').forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === `#${current}`);
+    });
+  });
+}
+
+function toggleMobile() {
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+
+// ===== LIGHTBOX =====
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeAdmin(); } });
+
+// ===== FORM SUBMIT =====
+function submitForm(e) {
+  e.preventDefault();
+  showToast('Arizangiz qabul qilindi! Tez orada murojaat qilamiz 📩', 'success');
+}
+
+// ===== SOCIAL LINKS =====
+function openSocial(type) {
+  const links = { telegram: 'https://t.me/sarbon_maktabi', instagram: 'https://instagram.com/', youtube: 'https://youtube.com/', facebook: 'https://facebook.com/' };
+  window.open(links[type] || '#', '_blank');
+}
+
+// ===== TOAST NOTIFICATIONS =====
+function showToast(message, type = 'info') {
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.classList.add('show'), 50);
+  setTimeout(() => {
+    toast.classList.add('hide');
+    setTimeout(() => toast.remove(), 400);
+  }, 4000);
+}
+
+// ===== ADMIN PANEL =====
+let adminClickCount = 0;
+let adminClickTimer;
+
+function openAdmin() {
+  adminClickCount++;
+  clearTimeout(adminClickTimer);
+  adminClickTimer = setTimeout(() => { adminClickCount = 0; }, 800);
+  if (adminClickCount >= 3) {
+    adminClickCount = 0;
+    document.getElementById('admin-panel').classList.add('open');
+    document.getElementById('adminOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+  document.getElementById('adminOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function adminLogin() {
+  const pw = document.getElementById('adminPassword').value;
+  if (pw === ADMIN_PASSWORD) {
+    isAdminLoggedIn = true;
+    document.getElementById('adminLoginWrap').style.display = 'none';
+    document.getElementById('adminContent').classList.add('logged-in');
+    loadAdminFields();
+    showToast('Admin paneliga xush kelibsiz! 🎉', 'success');
+  } else {
+    showToast('Noto\'g\'ri parol! Qayta urinib ko\'ring.', 'error');
+    document.getElementById('adminPassword').value = '';
+    document.getElementById('adminPassword').style.borderColor = 'var(--accent-rose)';
+    setTimeout(() => document.getElementById('adminPassword').style.borderColor = '', 2000);
+  }
+}
+
+function adminLogout() {
+  isAdminLoggedIn = false;
+  document.getElementById('adminLoginWrap').style.display = 'flex';
+  document.getElementById('adminContent').classList.remove('logged-in');
+  document.getElementById('adminPassword').value = '';
+  closeAdmin();
+  showToast('Chiqish amalga oshirildi', 'info');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  const sec = document.getElementById(`tab-${name}`);
+  if (sec) sec.classList.add('active');
+  if (name === 'programs') renderAdminPrograms();
+  if (name === 'teachers') renderAdminTeachers();
+  if (name === 'news') renderAdminNews();
+  if (name === 'gallery') renderAdminGallery();
+  if (name === 'events') renderAdminEvents();
+}
+
+// ===== LOAD ADMIN FIELDS =====
+function loadAdminFields() {
+  const g = siteData.general;
+  setVal('a-school-name', g.schoolName);
+  setVal('a-hero-t1', g.heroTitle1);
+  setVal('a-hero-t2', g.heroTitle2);
+  setVal('a-hero-t3', g.heroTitle3);
+  setVal('a-badge', g.heroBadge);
+  setVal('a-hero-desc', g.heroDesc);
+  setVal('a-hero-img', g.heroImg);
+  setVal('a-about-title', g.aboutTitle);
+  setVal('a-about-desc', g.aboutDesc);
+  setVal('a-about-img1', g.aboutImg1);
+  setVal('a-about-img2', g.aboutImg2);
+  setVal('a-phone', g.phone);
+  setVal('a-email', g.email);
+  setVal('a-address', g.address);
+  setVal('a-hours', g.hours);
+  // Image previews
+  setupImgPreview('a-hero-img', 'a-hero-img-preview');
+  setupImgPreview('a-about-img1', 'a-about-img1-preview');
+  setupImgPreview('a-about-img2', 'a-about-img2-preview');
+}
+
+function setVal(id, val) {
+  const el = document.getElementById(id);
+  if (el && val !== undefined) el.value = val;
+}
+
+function setupImgPreview(inputId, previewId) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  if (!input || !preview) return;
+  input.addEventListener('input', () => { preview.src = input.value; });
+}
+
+// ===== SAVE GENERAL =====
+function saveGeneral() {
+  siteData.general = {
+    schoolName: getVal('a-school-name'),
+    heroTitle1: getVal('a-hero-t1'),
+    heroTitle2: getVal('a-hero-t2'),
+    heroTitle3: getVal('a-hero-t3'),
+    heroBadge: getVal('a-badge'),
+    heroDesc: getVal('a-hero-desc'),
+    heroImg: getVal('a-hero-img'),
+    aboutTitle: getVal('a-about-title'),
+    aboutDesc: getVal('a-about-desc'),
+    aboutImg1: getVal('a-about-img1'),
+    aboutImg2: getVal('a-about-img2'),
+    phone: getVal('a-phone'),
+    email: getVal('a-email'),
+    address: getVal('a-address'),
+    hours: getVal('a-hours')
+  };
+  renderGeneral();
+  saveLocal();
+  showToast('Asosiy ma\'lumotlar saqlandi ✓', 'success');
+}
+
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+function saveLocal() {
+  try { localStorage.setItem('sarbon_data', JSON.stringify(siteData)); } catch(e) {}
+}
+
+function loadLocal() {
+  try {
+    const d = localStorage.getItem('sarbon_data');
+    if (d) siteData = JSON.parse(d);
+  } catch(e) {}
+}
+
+// ===== ADMIN PROGRAMS =====
+function renderAdminPrograms() {
+  const list = document.getElementById('a-programs-list');
+  if (!list) return;
+  list.innerHTML = siteData.programs.map((p, i) => `
+    <div class="admin-item" id="a-prog-${p.id}">
+      <div class="admin-item-header">
+        <span class="admin-item-name">${p.icon} ${p.title}</span>
+        <div class="admin-item-actions">
+          <button class="admin-edit-btn" onclick="toggleEdit('prog',${p.id})">✏️ Tahrirlash</button>
+          <button class="admin-delete-btn" onclick="deleteProgram(${p.id})">🗑️</button>
+        </div>
+      </div>
+      <div id="prog-edit-${p.id}" style="display:none;">
+        <div class="admin-field"><label class="admin-label">Nomi</label><input class="admin-input" id="pe-title-${p.id}" value="${p.title}"></div>
+        <div class="admin-field"><label class="admin-label">Tavsif</label><textarea class="admin-textarea" id="pe-desc-${p.id}">${p.desc}</textarea></div>
+        <div class="admin-field"><label class="admin-label">Rasm URL</label><input class="admin-input" id="pe-img-${p.id}" value="${p.img}" oninput="document.getElementById('pe-img-prev-${p.id}').src=this.value"></div>
+        <img class="admin-img-preview" id="pe-img-prev-${p.id}" src="${p.img}" alt="">
+        <div class="admin-field"><label class="admin-label">Badge (masalan: 1-4 sinf)</label><input class="admin-input" id="pe-badge-${p.id}" value="${p.badge}"></div>
+        <div class="admin-field"><label class="admin-label">Icon (emoji)</label><input class="admin-input" id="pe-icon-${p.id}" value="${p.icon}"></div>
+        <div class="admin-field"><label class="admin-label">O'quvchilar soni</label><input class="admin-input" id="pe-students-${p.id}" value="${p.students}"></div>
+        <div class="admin-field"><label class="admin-label">Davomiyligi</label><input class="admin-input" id="pe-dur-${p.id}" value="${p.duration}"></div>
+        <button class="admin-save-btn" onclick="saveProgram(${p.id})">💾 Saqlash</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleEdit(type, id) {
+  const el = document.getElementById(`${type}-edit-${id}`);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveProgram(id) {
+  const idx = siteData.programs.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  siteData.programs[idx] = {
+    ...siteData.programs[idx],
+    title: getVal(`pe-title-${id}`),
+    desc: getVal(`pe-desc-${id}`),
+    img: getVal(`pe-img-${id}`),
+    badge: getVal(`pe-badge-${id}`),
+    icon: getVal(`pe-icon-${id}`),
+    students: getVal(`pe-students-${id}`),
+    duration: getVal(`pe-dur-${id}`)
+  };
+  renderPrograms();
+  saveLocal();
+  toggleEdit('prog', id);
+  showToast('Dastur ma\'lumoti yangilandi ✓', 'success');
+}
+
+function deleteProgram(id) {
+  if (!confirm('Bu dasturni o\'chirishni tasdiqlaysizmi?')) return;
+  siteData.programs = siteData.programs.filter(p => p.id !== id);
+  renderAdminPrograms();
+  renderPrograms();
+  saveLocal();
+  showToast('Dastur o\'chirildi', 'info');
+}
+
+function addProgram() {
+  const newId = Date.now();
+  siteData.programs.push({ id: newId, title: "Yangi dastur", desc: "Tavsif kiriting", img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&auto=format&fit=crop", badge: "Sinf", icon: "📖", students: "0", duration: "1 yil" });
+  renderAdminPrograms();
+  renderPrograms();
+  saveLocal();
+  setTimeout(() => toggleEdit('prog', newId), 100);
+  showToast('Yangi dastur qo\'shildi ✓', 'success');
+}
+
+// ===== ADMIN TEACHERS =====
+function renderAdminTeachers() {
+  const list = document.getElementById('a-teachers-list');
+  if (!list) return;
+  list.innerHTML = siteData.teachers.map(t => `
+    <div class="admin-item">
+      <div class="admin-item-header">
+        <span class="admin-item-name">👤 ${t.name}</span>
+        <div class="admin-item-actions">
+          <button class="admin-edit-btn" onclick="toggleEdit('teach',${t.id})">✏️</button>
+          <button class="admin-delete-btn" onclick="deleteTeacher(${t.id})">🗑️</button>
+        </div>
+      </div>
+      <div id="teach-edit-${t.id}" style="display:none;">
+        <div class="admin-field"><label class="admin-label">Ism familiya</label><input class="admin-input" id="te-name-${t.id}" value="${t.name}"></div>
+        <div class="admin-field"><label class="admin-label">Fan</label><input class="admin-input" id="te-subj-${t.id}" value="${t.subject}"></div>
+        <div class="admin-field"><label class="admin-label">Tajriba</label><input class="admin-input" id="te-exp-${t.id}" value="${t.exp}"></div>
+        <div class="admin-field"><label class="admin-label">Rasm URL</label><input class="admin-input" id="te-img-${t.id}" value="${t.img}" oninput="document.getElementById('te-prev-${t.id}').src=this.value"></div>
+        <img class="admin-img-preview" id="te-prev-${t.id}" src="${t.img}" alt="">
+        <button class="admin-save-btn" onclick="saveTeacher(${t.id})">💾 Saqlash</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveTeacher(id) {
+  const idx = siteData.teachers.findIndex(t => t.id === id);
+  if (idx === -1) return;
+  siteData.teachers[idx] = { ...siteData.teachers[idx], name: getVal(`te-name-${id}`), subject: getVal(`te-subj-${id}`), exp: getVal(`te-exp-${id}`), img: getVal(`te-img-${id}`) };
+  renderTeachers(); saveLocal(); toggleEdit('teach', id);
+  showToast('O\'qituvchi ma\'lumoti yangilandi ✓', 'success');
+}
+
+function deleteTeacher(id) {
+  if (!confirm('O\'qituvchini o\'chirishni tasdiqlaysizmi?')) return;
+  siteData.teachers = siteData.teachers.filter(t => t.id !== id);
+  renderAdminTeachers(); renderTeachers(); saveLocal();
+  showToast('O\'qituvchi o\'chirildi', 'info');
+}
+
+function addTeacher() {
+  const newId = Date.now();
+  siteData.teachers.push({ id: newId, name: "Yangi o'qituvchi", subject: "Fan nomi", exp: "0 yillik tajriba", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop" });
+  renderAdminTeachers(); renderTeachers(); saveLocal();
+  setTimeout(() => toggleEdit('teach', newId), 100);
+  showToast('Yangi o\'qituvchi qo\'shildi ✓', 'success');
+}
+
+// ===== ADMIN NEWS =====
+function renderAdminNews() {
+  const list = document.getElementById('a-news-list');
+  if (!list) return;
+  list.innerHTML = siteData.news.map(n => `
+    <div class="admin-item">
+      <div class="admin-item-header">
+        <span class="admin-item-name">📰 ${n.title.substring(0, 30)}...</span>
+        <div class="admin-item-actions">
+          <button class="admin-edit-btn" onclick="toggleEdit('news',${n.id})">✏️</button>
+          <button class="admin-delete-btn" onclick="deleteNews(${n.id})">🗑️</button>
+        </div>
+      </div>
+      <div id="news-edit-${n.id}" style="display:none;">
+        <div class="admin-field"><label class="admin-label">Sarlavha</label><input class="admin-input" id="ne-title-${n.id}" value="${n.title}"></div>
+        <div class="admin-field"><label class="admin-label">Qisqa tavsif</label><textarea class="admin-textarea" id="ne-desc-${n.id}">${n.desc}</textarea></div>
+        <div class="admin-field"><label class="admin-label">Rasm URL</label><input class="admin-input" id="ne-img-${n.id}" value="${n.img}" oninput="document.getElementById('ne-prev-${n.id}').src=this.value"></div>
+        <img class="admin-img-preview" id="ne-prev-${n.id}" src="${n.img}" alt="">
+        <div class="admin-field"><label class="admin-label">Sana</label><input class="admin-input" id="ne-date-${n.id}" value="${n.date}"></div>
+        <div class="admin-field"><label class="admin-label">Kategoriya</label><input class="admin-input" id="ne-cat-${n.id}" value="${n.cat}"></div>
+        <div class="admin-field"><label class="admin-label">Asosiy xabar?</label><select class="admin-input" id="ne-feat-${n.id}"><option value="true" ${n.featured?'selected':''}>Ha</option><option value="false" ${!n.featured?'selected':''}>Yo'q</option></select></div>
+        <button class="admin-save-btn" onclick="saveNews(${n.id})">💾 Saqlash</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveNews(id) {
+  const idx = siteData.news.findIndex(n => n.id === id);
+  if (idx === -1) return;
+  siteData.news[idx] = { ...siteData.news[idx], title: getVal(`ne-title-${id}`), desc: getVal(`ne-desc-${id}`), img: getVal(`ne-img-${id}`), date: getVal(`ne-date-${id}`), cat: getVal(`ne-cat-${id}`), featured: document.getElementById(`ne-feat-${id}`).value === 'true' };
+  renderNews(); saveLocal(); toggleEdit('news', id);
+  showToast('Yangilik yangilandi ✓', 'success');
+}
+
+function deleteNews(id) {
+  if (!confirm('Xabarni o\'chirishni tasdiqlaysizmi?')) return;
+  siteData.news = siteData.news.filter(n => n.id !== id);
+  renderAdminNews(); renderNews(); saveLocal();
+  showToast('Xabar o\'chirildi', 'info');
+}
+
+function addNews() {
+  const newId = Date.now();
+  siteData.news.push({ id: newId, title: "Yangi xabar", desc: "Xabar tavsifi", img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&auto=format&fit=crop", date: new Date().toLocaleDateString('uz-UZ', {day:'numeric',month:'long',year:'numeric'}), cat: "Yangilik", featured: false });
+  renderAdminNews(); renderNews(); saveLocal();
+  setTimeout(() => toggleEdit('news', newId), 100);
+  showToast('Yangi xabar qo\'shildi ✓', 'success');
+}
+
+// ===== ADMIN GALLERY =====
+function renderAdminGallery() {
+  const list = document.getElementById('a-gallery-list');
+  if (!list) return;
+  list.innerHTML = siteData.gallery.map(g => `
+    <div class="admin-item">
+      <div class="admin-item-header">
+        <span class="admin-item-name">🖼️ ${g.alt}</span>
+        <div class="admin-item-actions">
+          <button class="admin-edit-btn" onclick="toggleEdit('gal',${g.id})">✏️</button>
+          <button class="admin-delete-btn" onclick="deleteGallery(${g.id})">🗑️</button>
+        </div>
+      </div>
+      <div id="gal-edit-${g.id}" style="display:none;">
+        <div class="admin-field"><label class="admin-label">Rasm URL</label><input class="admin-input" id="ge-url-${g.id}" value="${g.url}" oninput="document.getElementById('ge-prev-${g.id}').src=this.value"></div>
+        <img class="admin-img-preview" id="ge-prev-${g.id}" src="${g.url}" alt="">
+        <div class="admin-field"><label class="admin-label">Alt matn</label><input class="admin-input" id="ge-alt-${g.id}" value="${g.alt}"></div>
+        <button class="admin-save-btn" onclick="saveGallery(${g.id})">💾 Saqlash</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveGallery(id) {
+  const idx = siteData.gallery.findIndex(g => g.id === id);
+  if (idx === -1) return;
+  siteData.gallery[idx] = { ...siteData.gallery[idx], url: getVal(`ge-url-${id}`), alt: getVal(`ge-alt-${id}`) };
+  renderGallery(); saveLocal(); toggleEdit('gal', id);
+  showToast('Rasm yangilandi ✓', 'success');
+}
+
+function deleteGallery(id) {
+  if (!confirm('Rasmni o\'chirishni tasdiqlaysizmi?')) return;
+  siteData.gallery = siteData.gallery.filter(g => g.id !== id);
+  renderAdminGallery(); renderGallery(); saveLocal();
+  showToast('Rasm o\'chirildi', 'info');
+}
+
+function addGallery() {
+  const newId = Date.now();
+  siteData.gallery.push({ id: newId, url: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&auto=format&fit=crop", alt: "Yangi rasm" });
+  renderAdminGallery(); renderGallery(); saveLocal();
+  setTimeout(() => toggleEdit('gal', newId), 100);
+  showToast('Yangi rasm qo\'shildi ✓', 'success');
+}
+
+// ===== ADMIN EVENTS =====
+function renderAdminEvents() {
+  const list = document.getElementById('a-events-list');
+  if (!list) return;
+  list.innerHTML = siteData.events.map(e => `
+    <div class="admin-item">
+      <div class="admin-item-header">
+        <span class="admin-item-name">📅 ${e.day} ${e.month} — ${e.name}</span>
+        <div class="admin-item-actions">
+          <button class="admin-edit-btn" onclick="toggleEdit('evt',${e.id})">✏️</button>
+          <button class="admin-delete-btn" onclick="deleteEvent(${e.id})">🗑️</button>
+        </div>
+      </div>
+      <div id="evt-edit-${e.id}" style="display:none;">
+        <div class="admin-field"><label class="admin-label">Tadbir nomi</label><input class="admin-input" id="ee-name-${e.id}" value="${e.name}"></div>
+        <div class="admin-field"><label class="admin-label">Kun (masalan: 25)</label><input class="admin-input" id="ee-day-${e.id}" value="${e.day}"></div>
+        <div class="admin-field"><label class="admin-label">Oy (masalan: Nov)</label><input class="admin-input" id="ee-month-${e.id}" value="${e.month}"></div>
+        <div class="admin-field"><label class="admin-label">Joy</label><input class="admin-input" id="ee-place-${e.id}" value="${e.place}"></div>
+        <div class="admin-field"><label class="admin-label">Vaqt</label><input class="admin-input" id="ee-time-${e.id}" value="${e.time}"></div>
+        <div class="admin-field"><label class="admin-label">Rang</label><select class="admin-input" id="ee-color-${e.id}"><option ${e.color==='blue'?'selected':''}>blue</option><option ${e.color==='purple'?'selected':''}>purple</option><option ${e.color==='teal'?'selected':''}>teal</option></select></div>
+        <button class="admin-save-btn" onclick="saveEvent(${e.id})">💾 Saqlash</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveEvent(id) {
+  const idx = siteData.events.findIndex(e => e.id === id);
+  if (idx === -1) return;
+  siteData.events[idx] = { ...siteData.events[idx], name: getVal(`ee-name-${id}`), day: getVal(`ee-day-${id}`), month: getVal(`ee-month-${id}`), place: getVal(`ee-place-${id}`), time: getVal(`ee-time-${id}`), color: getVal(`ee-color-${id}`) };
+  renderEvents(); saveLocal(); toggleEdit('evt', id);
+  showToast('Tadbir yangilandi ✓', 'success');
+}
+
+function deleteEvent(id) {
+  if (!confirm('Tadbirni o\'chirishni tasdiqlaysizmi?')) return;
+  siteData.events = siteData.events.filter(e => e.id !== id);
+  renderAdminEvents(); renderEvents(); saveLocal();
+  showToast('Tadbir o\'chirildi', 'info');
+}
+
+function addEvent() {
+  const newId = Date.now();
+  siteData.events.push({ id: newId, day: "01", month: "Jan", name: "Yangi tadbir", place: "Joy", time: "10:00", color: "blue" });
+  renderAdminEvents(); renderEvents(); saveLocal();
+  setTimeout(() => toggleEdit('evt', newId), 100);
+  showToast('Yangi tadbir qo\'shildi ✓', 'success');
+}
+
+// ===== PUBLISH TO JSONBIN =====
+async function publishData() {
+  const btn = document.getElementById('publishBtn');
+  btn.textContent = '⏳ Nashr etilmoqda...';
+  btn.disabled = true;
+  try {
+    let res;
+    if (binId) {
+      res = await fetch(`${JSONBIN_API}/${binId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(siteData)
+      });
+    } else {
+      res = await fetch(JSONBIN_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Bin-Name': 'sarbon-data', 'X-Bin-Private': 'false' },
+        body: JSON.stringify(siteData)
+      });
+    }
+    if (res.ok) {
+      const json = await res.json();
+      binId = json.metadata?.id || json.id || binId;
+      if (binId) {
+        const shareUrl = window.location.href.split('#')[0] + '#bin=' + binId;
+        window.history.replaceState(null, '', '#bin=' + binId);
+        document.getElementById('shareUrlWrap').style.display = 'block';
+        document.getElementById('shareUrlText').textContent = shareUrl;
+        try { localStorage.setItem('sarbon_bin_id', binId); } catch(e) {}
+        showToast('Ma\'lumotlar muvaffaqiyatli nashr etildi! 🌐', 'success');
+      }
+    } else {
+      throw new Error('Server error');
+    }
+  } catch(e) {
+    showToast('Xato: Ma\'lumotlar nashr etilmadi. Internet aloqasini tekshiring.', 'error');
+  }
+  btn.textContent = '🌐 Nashr etish (JSONBin)';
+  btn.disabled = false;
+}
+
+async function loadFromBin() {
+  const id = getVal('a-bin-id').trim();
+  if (!id) { showToast('JSONBin ID kiriting', 'error'); return; }
+  try {
+    const res = await fetch(`${JSONBIN_API}/${id}/latest`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json.record) {
+        siteData = json.record;
+        binId = id;
+        renderAll();
+        loadAdminFields();
+        saveLocal();
+        window.history.replaceState(null, '', '#bin=' + id);
+        showToast('Ma\'lumotlar muvaffaqiyatli yuklandi ✓', 'success');
+      }
+    } else { throw new Error(); }
+  } catch(e) { showToast('Xato: Ma\'lumotlar yuklanmadi. ID ni tekshiring.', 'error'); }
+}
+
+function copyShareUrl() {
+  const url = document.getElementById('shareUrlText').textContent;
+  navigator.clipboard.writeText(url).then(() => showToast('Havola nusxalandi! 📋', 'success'));
+}
+
+// ===== INIT FROM LOCAL STORAGE =====
+(function() {
+  loadLocal();
+  try {
+    const savedBin = localStorage.getItem('sarbon_bin_id');
+    if (savedBin && !window.location.hash.includes('bin=')) {
+      binId = savedBin;
+    }
+  } catch(e) {}
+})();
+
+// ===== WINDOW RESIZE =====
+window.addEventListener('resize', () => {
+  goTestimonial(0);
+  testimonialIndex = 0;
+});
+
+// ===== SMOOTH HOVER EFFECTS FOR LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ===== CHAR ANIMATION FOR SECTION TITLES =====
+function animateChars() {
+  document.querySelectorAll('.char-animate:not(.animated)').forEach(el => {
+    el.classList.add('animated');
+    const text = el.textContent;
+    el.innerHTML = text.split('').map((char, i) =>
+      `<span style="animation-delay:${i * 0.04}s">${char === ' ' ? '&nbsp;' : char}</span>`
+    ).join('');
+  });
+}
+
+// ===== PARALLAX EFFECT =====
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const orbs = document.querySelectorAll('.ambient-orb');
+  orbs.forEach((orb, i) => {
+    const speed = (i + 1) * 0.05;
+    orb.style.transform += ` translateY(${scrollY * speed}px)`;
+  });
+});
+
+// Init on load
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(animateChars, 2000);
+  // Load saved bin ID into sync tab
+  try {
+    const savedBin = localStorage.getItem('sarbon_bin_id');
+    if (savedBin) {
+      const input = document.getElementById('a-bin-id');
+      if (input) input.value = savedBin;
+    }
+  } catch(e) {}
+});
+
+console.log('%c🏫 Sarbon Maktabi', 'font-size:20px;font-weight:bold;color:#3b82f6;');
+console.log('%cAdmin panel: sahifaning pastki o\'ng burchagidagi kichik nuqtani 3 marta bosing', 'color:#6b7280;');
+console.log('%cParol: sarbon2024', 'color:#8b5cf6;');
+</script>
+</body>
+</html>
